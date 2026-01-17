@@ -1,0 +1,49 @@
+### ดึงข้อมูลใบแจ้งหนี้ทั้งหมด
+GET http://localhost:3000/api/invoices
+
+### สร้างใบแจ้งหนี้ใหม่ (Success Case)
+POST http://localhost:3000/api/invoices
+Content-Type: application/json
+
+{
+  "InvoiceDate": "2024-01-17",
+  "Amount": 5000.50,
+  "Status": "Pending",
+  "DueDate": "2024-02-17"
+}
+
+### ทดสอบ Validation Error (ใส่วันที่ผิด)
+POST http://localhost:3000/api/invoices
+Content-Type: application/json
+
+{
+  "InvoiceDate": "17-01-2024", 
+  "Amount": -100,
+  "Status": "",
+  "DueDate": "2024-02-17"
+}
+
+### GET BY ID: ดึงข้อมูลตาม ID (เปลี่ยนเลข 1 เป็น ID ที่มีจริง)
+GET http://localhost:3000/api/invoices/1
+
+### PUT: แก้ไขข้อมูลทั้งหมด (Full Update)
+PUT http://localhost:3000/api/invoices/1
+Content-Type: application/json
+
+{
+  "InvoiceDate": "2024-01-20",
+  "Amount": 7500.00,
+  "Status": "Paid",
+  "DueDate": "2024-02-20"
+}
+
+### PATCH: แก้ไขบางฟิลด์ (Partial Update - แก้แค่ Status)
+PATCH http://localhost:3000/api/invoices/1
+Content-Type: application/json
+
+{
+  "Status": "Overdue"
+}
+
+### DELETE: ลบข้อมูล
+DELETE http://localhost:3000/api/invoices/1
